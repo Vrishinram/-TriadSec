@@ -1,0 +1,26 @@
+=== FIREWALL LOG — 2025-06-15 ===
+Jun 15 14:23:01 fw-01 [UFW BLOCK] SRC=203.0.113.45 DST=10.0.1.50 PROTO=TCP DPT=443 SYN
+Jun 15 14:23:03 fw-01 [UFW BLOCK] SRC=203.0.113.45 DST=10.0.1.50 PROTO=TCP DPT=8080 SYN
+Jun 15 14:24:17 fw-01 [UFW BLOCK] SRC=198.51.100.23 DST=10.0.1.55 PROTO=TCP DPT=22 SYN
+
+=== DNS QUERY LOG ===
+2025-06-15T14:25:33Z query[A] malware-c2.evil.xyz from 10.0.1.50 -> 185.220.101.34
+2025-06-15T14:25:40Z query[A] data-exfil.badactor.net from 10.0.1.50 -> 91.219.236.222
+2025-06-15T14:26:05Z query[A] updates.legitsoftware.com from 10.0.1.60
+
+=== ENDPOINT ALERT — Host: WORKSTATION-PC07 (10.0.1.50) ===
+2025-06-15T14:30:00Z Malware scan: C:\Users\jdoe\Downloads\invoice_update.exe
+  MD5:    d41d8cd98f00b204e9800998ecf8427e
+  SHA256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  Verdict: SUSPICIOUS — Trojan.GenericKD.46542819
+
+2025-06-15T14:31:12Z Outbound C2: 185.220.101.34:443 (malware-c2.evil.xyz)
+  Process: invoice_update.exe (PID 4892) | Sent: 2MB | Recv: 512B
+
+2025-06-15T14:32:45Z DNS tunneling detected:
+  aHR0cHM6Ly9wYXN0ZWJpbi5jb20vcmF3.data-exfil.badactor.net
+
+=== SIEM CORRELATION ===
+Event: SEC-2025-0615-001 | Severity: HIGH | 2025-06-15T14:35:00Z
+Summary: Compromise of WORKSTATION-PC07 — scanning from 203.0.113.45,
+SSH brute-force from 198.51.100.23, C2 to 185.220.101.34, DNS exfil via badactor.net
