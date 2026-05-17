@@ -64,7 +64,7 @@ State is passed automatically between agents using ADK's `output_key` mechanism:
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/vrishinram/TriadSec.git
+git clone https://github.com/Vrishinram/-TriadSec.git
 cd TriadSec
 
 # 2. Create and activate virtual environment
@@ -177,7 +177,7 @@ This project is open source and available under the [MIT License](LICENSE).
 ## 👤 Author
 
 **Vrishin Ram**
-- GitHub: [@vrishinram](https://github.com/vrishinram)
+- GitHub: [@Vrishinram](https://github.com/Vrishinram)
 - Email: vrishinram4646@gmail.com
 
 ---
